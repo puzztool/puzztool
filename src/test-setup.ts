@@ -2,6 +2,15 @@ import "@mantine/core/styles.css";
 import { cleanup } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
 
+// Mock virtual:pwa-register/react (its virtual module ID fails under Vitest on Windows)
+vi.mock("virtual:pwa-register/react", () => ({
+  useRegisterSW: () => ({
+    needRefresh: [false, vi.fn()],
+    offlineReady: [false, vi.fn()],
+    updateServiceWorker: vi.fn(),
+  }),
+}));
+
 // Mock matchMedia for Mantine's color scheme detection
 Object.defineProperty(window, "matchMedia", {
   writable: true,
