@@ -10,6 +10,7 @@ export default tseslint.config(
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
+    ignores: ["**/*.worker.ts"],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
@@ -24,6 +25,17 @@ export default tseslint.config(
         "warn",
         { allowConstantExport: true },
       ],
+    },
+  },
+  {
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    files: ["**/*.worker.ts"],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.worker,
+    },
+    rules: {
+      "no-restricted-globals": ["error", "window", "document"],
     },
   },
   prettierConfig,

@@ -1,0 +1,28 @@
+.tabsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--mantine-color-default-border);
+  margin-bottom: 0.75rem;
+}
+
+.tabsList {
+  border-bottom: none;
+}
+
+.boardToolbar {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.shortcutGrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--mantine-color-dimmed);
+  align-items: center;
+}

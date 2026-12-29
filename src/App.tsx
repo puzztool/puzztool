@@ -31,6 +31,7 @@ const Semaphore = lazy(() => import("./Features/Encoding/Semaphore"));
 const Home = lazy(() => import("./Features/Home"));
 const Pigpen = lazy(() => import("./Features/Pigpen"));
 const Resistor = lazy(() => import("./Features/Resistor"));
+const Sudoku = lazy(() => import("./Features/Sudoku"));
 const UsefulLinks = lazy(() => import("./Features/UsefulLinks"));
 const WordSearch = lazy(() => import("./Features/WordSearch"));
 
@@ -110,6 +111,7 @@ function App() {
                 <Route path="/reference/navalflags" element={<NavalFlag />} />
                 <Route path="/reference/resistors" element={<Resistor />} />
                 <Route path="/reference/links" element={<UsefulLinks />} />
+                <Route path="/solvers/sudoku" element={<Sudoku />} />
                 <Route path="/solvers/wordsearch" element={<WordSearch />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>

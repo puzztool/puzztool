@@ -38,4 +38,13 @@ window.ResizeObserver = ResizeObserverMock;
 
 afterEach(() => {
   cleanup();
+  // Clear persisted Redux state between tests so jsdom localStorage does not
+  // leak across tests on Node versions where localStorage is functional.
+  try {
+    if (typeof window.localStorage?.clear === "function") {
+      window.localStorage.clear();
+    }
+  } catch {
+    // Ignore environments where accessing localStorage is disallowed.
+  }
 });

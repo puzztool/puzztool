@@ -9,6 +9,7 @@ import {
   IconFileText,
   IconFlag,
   IconFlagFilled,
+  IconGridDots,
   IconKey,
   IconLetterCase,
   IconLock,
@@ -36,6 +37,12 @@ export function getCategories(): RouteCategory[] {
   return [
     {
       children: [
+        {
+          description: "Variant Sudoku solver & creator",
+          icon: IconGridDots,
+          name: "Sudoku",
+          url: "/sudoku",
+        },
         {
           description: "Word Search Solver",
           icon: IconSearch,

@@ -1,0 +1,269 @@
+.boardContainer {
+  --sudoku-cell-bg: var(--mantine-color-white, #ffffff);
+  --sudoku-grid-line: var(--mantine-color-gray-4, #ced4da);
+  --sudoku-box-line: var(--mantine-color-dark-7, #1a1b1e);
+  --sudoku-outer-frame: var(--mantine-color-dark-9, #101113);
+  --sudoku-given-fg: var(--mantine-color-black, #000000);
+  --sudoku-user-fg: var(--mantine-color-blue-7, #1c7ed6);
+  --sudoku-mark-fg: var(--mantine-color-gray-7, #495057);
+  --sudoku-mark-hi: var(--mantine-color-blue-7, #1c7ed6);
+  --sudoku-selected-bg: rgba(34, 139, 230, 0.3);
+  --sudoku-selected-stroke: var(--mantine-color-blue-6, #228be6);
+  --sudoku-reachable-bg: rgba(34, 139, 230, 0.12);
+  --sudoku-digit-match-bg: rgba(34, 139, 230, 0.28);
+  --sudoku-note-match-bg: rgba(116, 192, 252, 0.24);
+  --sudoku-thermo: #ced4da;
+  --sudoku-arrow: #868e96;
+  --sudoku-arrow-circle-bg: rgba(255, 255, 255, 0.55);
+  --sudoku-cage-stroke: #495057;
+  --sudoku-cage-pill-bg: rgba(255, 255, 255, 0.9);
+  --sudoku-cage-text: #212529;
+  --sudoku-quad-bg: #ffffff;
+  --sudoku-quad-conflict-bg: #fef2f2;
+  --sudoku-quad-stroke: #212529;
+  --sudoku-quad-fg: #000000;
+  --sudoku-kropki-w-fill: #ffffff;
+  --sudoku-kropki-w-stroke: #212529;
+  --sudoku-kropki-b-fill: #1a1b1e;
+  --sudoku-kropki-b-stroke: #ffffff;
+  --sudoku-xv-fg: #000000;
+  --sudoku-xv-halo: #ffffff;
+  --sudoku-region-tick-bg: #ffffff;
+  --sudoku-tenline-bg: #ffffff;
+  --sudoku-tenline-stroke: #495057;
+  --sudoku-tenline-fg: #343a40;
+  --sudoku-sw-slot-bg: var(--mantine-color-gray-0, #f8f9fa);
+  --sudoku-sw-slot-stroke: var(--mantine-color-gray-5, #adb5bd);
+  --sudoku-sw-slot-filled-bg: var(--mantine-color-blue-0, #e7f5ff);
+  --sudoku-sw-slot-filled-stroke: var(--mantine-color-blue-6, #228be6);
+  --sudoku-sw-fg: var(--mantine-color-dark-7, #1a1b1e);
+  --sudoku-sw-placeholder: var(--mantine-color-gray-5, #adb5bd);
+
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  background: var(--mantine-color-body);
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  padding: 0.5rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+
+  :global([data-mantine-color-scheme="dark"]) & {
+    --sudoku-cell-bg: var(--mantine-color-dark-7, #1a1b1e);
+    --sudoku-grid-line: var(--mantine-color-dark-4, #373a40);
+    --sudoku-box-line: var(--mantine-color-gray-4, #ced4da);
+    --sudoku-outer-frame: var(--mantine-color-gray-2, #e9ecef);
+    --sudoku-given-fg: var(--mantine-color-gray-0, #f8f9fa);
+    --sudoku-user-fg: var(--mantine-color-blue-4, #4dabf7);
+    --sudoku-mark-fg: var(--mantine-color-gray-4, #ced4da);
+    --sudoku-mark-hi: var(--mantine-color-blue-3, #74c0fc);
+    --sudoku-selected-bg: rgba(51, 154, 240, 0.36);
+    --sudoku-selected-stroke: var(--mantine-color-blue-4, #4dabf7);
+    --sudoku-reachable-bg: rgba(51, 154, 240, 0.14);
+    --sudoku-digit-match-bg: rgba(51, 154, 240, 0.32);
+    --sudoku-note-match-bg: rgba(77, 171, 247, 0.22);
+    --sudoku-thermo: #495057;
+    --sudoku-arrow: #adb5bd;
+    --sudoku-arrow-circle-bg: rgba(26, 27, 30, 0.65);
+    --sudoku-cage-stroke: #adb5bd;
+    --sudoku-cage-pill-bg: rgba(26, 27, 30, 0.9);
+    --sudoku-cage-text: #f1f3f5;
+    --sudoku-quad-bg: #25262b;
+    --sudoku-quad-conflict-bg: #3b1c1f;
+    --sudoku-quad-stroke: #dee2e6;
+    --sudoku-quad-fg: #f8f9fa;
+    --sudoku-kropki-w-fill: #f8f9fa;
+    --sudoku-kropki-w-stroke: #1a1b1e;
+    --sudoku-kropki-b-fill: #101113;
+    --sudoku-kropki-b-stroke: #f8f9fa;
+    --sudoku-xv-fg: #f8f9fa;
+    --sudoku-xv-halo: #1a1b1e;
+    --sudoku-region-tick-bg: #1a1b1e;
+    --sudoku-tenline-bg: #25262b;
+    --sudoku-tenline-stroke: #adb5bd;
+    --sudoku-tenline-fg: #f1f3f5;
+    --sudoku-sw-slot-bg: var(--mantine-color-dark-6, #25262b);
+    --sudoku-sw-slot-stroke: var(--mantine-color-dark-3, #5c5f66);
+    --sudoku-sw-slot-filled-bg: rgba(34, 139, 230, 0.2);
+    --sudoku-sw-slot-filled-stroke: var(--mantine-color-blue-4, #4dabf7);
+    --sudoku-sw-fg: var(--mantine-color-gray-0, #f8f9fa);
+    --sudoku-sw-placeholder: var(--mantine-color-dark-2, #909296);
+  }
+
+  :global(.sudoku-svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+  }
+
+  :global(.cell-reachable) {
+    fill: var(--sudoku-reachable-bg);
+  }
+
+  :global(.cell-digit-match) {
+    fill: var(--sudoku-digit-match-bg);
+  }
+
+  :global(.cell-note-match) {
+    fill: var(--sudoku-note-match-bg);
+  }
+
+  :global(.cell-selected) {
+    fill: var(--sudoku-selected-bg);
+  }
+
+  :global(.cell-selected-border) {
+    stroke: var(--sudoku-selected-stroke);
+    stroke-width: 4.5;
+  }
+
+  :global(.cell-conflict) {
+    fill: rgba(239, 68, 68, 0.24);
+    stroke: #ef4444;
+    stroke-width: 3;
+  }
+
+  :global(.cell-hint-support) {
+    fill: rgba(245, 158, 11, 0.22);
+    stroke: #f59e0b;
+    stroke-width: 2.5;
+  }
+
+  :global(.cell-hint-target) {
+    fill: rgba(16, 185, 129, 0.26);
+    stroke: #059669;
+    stroke-width: 5;
+  }
+
+  :global(.cell-cage-draft) {
+    fill: rgba(99, 102, 241, 0.24);
+    stroke: #6366f1;
+    stroke-width: 3;
+    stroke-dasharray: 7 4;
+  }
+
+  :global(.digit-given) {
+    font-size: 62px;
+    font-weight: 600;
+    fill: var(--sudoku-given-fg);
+    pointer-events: none;
+  }
+
+  :global(.digit-user) {
+    font-size: 62px;
+    font-weight: 500;
+    fill: var(--sudoku-user-fg);
+    pointer-events: none;
+  }
+
+  :global(.digit-conflict) {
+    fill: #dc2626;
+  }
+
+  :global(.digit-hint-preview) {
+    font-size: 62px;
+    font-weight: 700;
+    fill: rgba(5, 150, 105, 0.8);
+    pointer-events: none;
+  }
+
+  :global(.mark-edge) {
+    font-size: 22px;
+    font-weight: 600;
+    fill: var(--sudoku-mark-fg);
+    pointer-events: none;
+  }
+
+  :global(.mark-center) {
+    font-weight: 600;
+    fill: var(--sudoku-mark-fg);
+    letter-spacing: 1px;
+    pointer-events: none;
+  }
+
+  :global(.mark-highlighted) {
+    fill: var(--sudoku-mark-hi);
+    font-weight: 800;
+  }
+
+  :global(.cage-sum-text) {
+    font-size: 19px;
+    font-weight: 700;
+    fill: var(--sudoku-cage-text);
+    pointer-events: none;
+  }
+
+  :global(.xv-mark) {
+    font-size: 24px;
+    font-weight: 800;
+    fill: var(--sudoku-xv-fg);
+    paint-order: stroke;
+    stroke: var(--sudoku-xv-halo);
+    stroke-width: 6.5px;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  :global(.xv-conflict) {
+    fill: #dc2626;
+  }
+
+  :global(.quad-text) {
+    font-weight: 700;
+    fill: var(--sudoku-quad-fg);
+    pointer-events: none;
+  }
+
+  :global(.quad-conflict) {
+    fill: #dc2626;
+  }
+
+  :global(.tenline-badge-text) {
+    font-size: 12px;
+    font-weight: 800;
+    fill: var(--sudoku-tenline-fg);
+    pointer-events: none;
+  }
+
+  :global(.edge-hotspot) {
+    fill: rgba(99, 102, 241, 0.16);
+    stroke: rgba(99, 102, 241, 0.55);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 2;
+  }
+
+  :global(.sw-slot) {
+    fill: var(--sudoku-sw-slot-bg);
+    stroke: var(--sudoku-sw-slot-stroke);
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+    cursor: pointer;
+  }
+
+  :global(.sw-slot-filled) {
+    fill: var(--sudoku-sw-slot-filled-bg);
+    stroke: var(--sudoku-sw-slot-filled-stroke);
+    stroke-dasharray: none;
+  }
+
+  :global(.sw-text) {
+    font-size: 30px;
+    font-weight: 700;
+    fill: var(--sudoku-sw-fg);
+    pointer-events: none;
+  }
+
+  :global(.sw-conflict) {
+    fill: #dc2626;
+  }
+
+  :global(.sw-placeholder) {
+    font-size: 26px;
+    font-weight: 600;
+    fill: var(--sudoku-sw-placeholder);
+    pointer-events: none;
+  }
+}
