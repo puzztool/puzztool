@@ -54,6 +54,13 @@ const X_SEGMENTS: {
   { segment: PigpenSegment.SouthWest, x1: 50, y1: 50, x2: 15, y2: 85 },
 ];
 
+const OPPOSITE_X_SEGMENT: Partial<Record<PigpenSegment, PigpenSegment>> = {
+  [PigpenSegment.NorthWest]: PigpenSegment.SouthEast,
+  [PigpenSegment.NorthEast]: PigpenSegment.SouthWest,
+  [PigpenSegment.SouthEast]: PigpenSegment.NorthWest,
+  [PigpenSegment.SouthWest]: PigpenSegment.NorthEast,
+};
+
 function PigpenCharacter({ encoding, onClick }: Props) {
   const hasCardinal = isCardinal(encoding);
   const hasIntercardinal = isIntercardinal(encoding);
@@ -128,7 +135,13 @@ function PigpenCharacter({ encoding, onClick }: Props) {
 
   // Lock out the opposite type once one is selected
   const gridDisabled = hasIntercardinal;
-  const xDisabled = hasCardinal;
+  function isXSegmentDisabled(segment: PigpenSegment) {
+    if (hasCardinal) {
+      return true;
+    }
+    const opposite = OPPOSITE_X_SEGMENT[segment];
+    return opposite !== undefined && hasPigpenSegment(encoding, opposite);
+  }
 
   return (
     <div className={styles.container}>
@@ -139,7 +152,7 @@ function PigpenCharacter({ encoding, onClick }: Props) {
         )}
         {/* X segments */}
         {X_SEGMENTS.map(({ segment, x1, y1, x2, y2 }) =>
-          renderSegment(segment, x1, y1, x2, y2, xDisabled),
+          renderSegment(segment, x1, y1, x2, y2, isXSegmentDisabled(segment)),
         )}
         {/* Dot toggle */}
         <circle
