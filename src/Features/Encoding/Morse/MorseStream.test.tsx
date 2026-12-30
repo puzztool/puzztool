@@ -47,3 +47,14 @@ describe("text input normalization", () => {
     expect(getPlaintext()).toBe("HI TE");
   });
 });
+
+test("shows encoding and plaintext aligned per character", () => {
+  renderMorseStream();
+  typeInput(".... .. / - .");
+
+  const pairs = screen
+    .getAllByTestId("morse-pair")
+    .map((pair) => pair.textContent);
+
+  expect(pairs).toEqual(["....H", "..I", "-T", ".E"]);
+});

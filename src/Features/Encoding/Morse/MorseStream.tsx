@@ -136,6 +136,19 @@ function MorseStreamInner(props: Props) {
 
   const hint = partialMatchHint();
 
+  function alignmentWords(): { encoding: string; plain: string }[][] {
+    return props.stream
+      .split(MORSE_WORD_DIVIDER)
+      .map((word) => word.split(MORSE_CHARACTER_DIVIDER).filter(Boolean))
+      .filter((word) => word.length > 0)
+      .map((word) =>
+        word.map((encoding) => ({
+          encoding,
+          plain: decodeMorse(encoding) || "?",
+        })),
+      );
+  }
+
   return (
     <Stack className={styles.container} gap="sm">
       <Card className={styles.morseOutput} withBorder>
@@ -170,6 +183,30 @@ function MorseStreamInner(props: Props) {
         <Button onClick={onNextClick}>Next</Button>
         <ClearButton onClear={onClearClick} />
       </Group>
+      <Card className={styles.output} withBorder>
+        <Card.Section withBorder inheritPadding py="xs">
+          <Text fw={500}>Character alignment</Text>
+        </Card.Section>
+        <div
+          className={styles.alignment}
+          aria-label="Morse character alignment"
+        >
+          {alignmentWords().map((word, wordIndex) => (
+            <div key={wordIndex} className={styles.alignmentWord}>
+              {word.map((pair, pairIndex) => (
+                <div
+                  key={pairIndex}
+                  className={styles.alignmentPair}
+                  data-testid="morse-pair"
+                >
+                  <span>{pair.encoding}</span>
+                  <span>{pair.plain}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </Card>
       <Card className={styles.output} withBorder>
         <Card.Section withBorder inheritPadding py="xs">
           <Text fw={500}>Swap Dots/Dashes</Text>
