@@ -22,6 +22,13 @@ const SEGMENT_LABELS: Record<PigpenSegment, string> = {
   [PigpenSegment.None]: "None",
 };
 
+const OPPOSITE_DIAGONAL: Partial<Record<PigpenSegment, PigpenSegment>> = {
+  [PigpenSegment.NorthWest]: PigpenSegment.SouthEast,
+  [PigpenSegment.NorthEast]: PigpenSegment.SouthWest,
+  [PigpenSegment.SouthEast]: PigpenSegment.NorthWest,
+  [PigpenSegment.SouthWest]: PigpenSegment.NorthEast,
+};
+
 interface Props {
   encoding: PigpenEncoding;
   onClick: (encoding: PigpenEncoding) => void;
@@ -85,6 +92,7 @@ function PigpenCharacter({ encoding, onClick }: Props) {
     disabled: boolean,
   ) {
     const active = hasPigpenSegment(encoding, segment);
+    const isDisabled = disabled && !active;
 
     return (
       <g key={segment}>
@@ -97,14 +105,14 @@ function PigpenCharacter({ encoding, onClick }: Props) {
           className={
             active
               ? styles.segmentActive
-              : disabled
+              : isDisabled
                 ? styles.segmentDisabled
                 : styles.segment
           }
           strokeLinecap="round"
         />
         {/* Wide invisible hit area */}
-        {!disabled && (
+        {!isDisabled && (
           <line
             x1={x1}
             y1={y1}
@@ -126,9 +134,18 @@ function PigpenCharacter({ encoding, onClick }: Props) {
     );
   }
 
-  // Lock out the opposite type once one is selected
+  // Lock out the opposite type once one is selected, and within X segments
+  // lock out the opposite diagonal so only adjacent pairs can be formed
   const gridDisabled = hasIntercardinal;
   const xDisabled = hasCardinal;
+
+  function isXSegmentDisabled(segment: PigpenSegment): boolean {
+    if (xDisabled) {
+      return true;
+    }
+    const opposite = OPPOSITE_DIAGONAL[segment];
+    return opposite !== undefined && hasPigpenSegment(encoding, opposite);
+  }
 
   return (
     <div className={styles.container}>
@@ -139,7 +156,7 @@ function PigpenCharacter({ encoding, onClick }: Props) {
         )}
         {/* X segments */}
         {X_SEGMENTS.map(({ segment, x1, y1, x2, y2 }) =>
-          renderSegment(segment, x1, y1, x2, y2, xDisabled),
+          renderSegment(segment, x1, y1, x2, y2, isXSegmentDisabled(segment)),
         )}
         {/* Dot toggle */}
         <circle
